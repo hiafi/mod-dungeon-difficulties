@@ -125,12 +125,19 @@ one has a `spelldifficulty_dbc` row that swaps on heroic: Arcing Smash 8374 (to 
 as itself on the map. The reworked bosses cast copies from their own slice (214280-214679), so only the Reaver's
 cast reaches the swap. Normal is untouched.
 
+Uldaman (70, a 5-player heroic row, not flex) is in the conf dist's list. Of the spells its creatures cast through a
+SmartAI cast action (read-only SELECTs 2026-11-27; `creature_template_spell` has none of them, action lists and C++
+casts not read) only two have a `spelldifficulty_dbc` row that swaps on heroic: Arcing Smash 8374 (to 38761), cast by
+Ironaya, and Shoot 15620 (to 22907), cast by Baelog. Both units' SmartAI is dropped by the rework (the Lost Dwarves' and
+Ironaya's own slices, 214780-214869, carry their casts), so no stock cast of the map reaches a swap. Normal is
+untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90`) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90 70`) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
