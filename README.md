@@ -132,12 +132,18 @@ Ironaya, and Shoot 15620 (to 22907), cast by Baelog. Both units' SmartAI is drop
 Ironaya's own slices, 214780-214869, carry their casts), so no stock cast of the map reaches a swap. Normal is
 untouched.
 
+Stormwind Stockade (34, a 5-player heroic row, not flex) is in the conf dist's list. None of the spells its creatures
+cast through a SmartAI cast action (the six bosses and the five trash entries 1706, 1707, 1708, 1711 and 1715; read-only
+SELECTs 2026-12-06; `creature_template_spell`, action lists and C++ casts not read) has a `spelldifficulty_dbc` row, so
+no stock cast of the map swaps on heroic. The rework's bosses cast copies from their own slice (216540-217039). Normal is
+untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90 70`) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90 70 34`) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
