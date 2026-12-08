@@ -138,12 +138,22 @@ SELECTs 2026-12-06; `creature_template_spell`, action lists and C++ casts not re
 no stock cast of the map swaps on heroic. The rework's bosses cast copies from their own slice (216540-217039). Normal is
 untouched.
 
+Dire Maul (429, one 5-player heroic row for all three sections, not flex) is in the conf dist's list. Of the spells
+its creatures cast through a SmartAI cast action or `creature_template_spell` (read-only SELECTs 2026-12-07; action
+lists and C++ casts not read) nine have a `spelldifficulty_dbc` row that swaps on heroic: 11428 (to 46183) cast by the
+Wildspawn Betrayer and the Warpwood Treant, 12471 (to 15232) and 15654 (to 59864) by the Wildspawn Felsworn, 12739 (to
+15472) by the Gordok Warlock, 15667 (to 59409) by the Wildspawn Rogue, 15659 (to 15305) by the Mana Remnant, 16172 (to
+58969) by the Warpwood Guardian and 17139 (to 36052) by the Eldreth Darter; the heroic rule rescales them like every
+other dungeon's stock trash casts. The reworked bosses' SmartAI casts of this kind are gone (Kalendris's 15654 and
+Cho'Rush's 17139; Ferra's 22911 is also a `creature_template_spell` row, which the rework's rev leaves, and her script
+never casts it), and the bosses cast copies from their own slices (217160-218559). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90 70 34`) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: `36 33 289 329 229 230 189 389 209 90 70 34 429`) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
