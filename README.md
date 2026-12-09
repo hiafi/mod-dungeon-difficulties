@@ -148,12 +148,21 @@ other dungeon's stock trash casts. The reworked bosses' SmartAI casts of this ki
 Cho'Rush's 17139; Ferra's 22911 is also a `creature_template_spell` row, which the rework's rev leaves, and her script
 never casts it), and the bosses cast copies from their own slices (217160-218559). Normal is untouched.
 
+Wailing Caverns (43, one 5-player heroic row for both Finder sections, not flex) is in the conf dist's list. None of the
+spells its creatures cast through a SmartAI cast action (the nine spawned bosses and every trash entry on the map, the
+Disciple's action lists 367800 and 367900, Mutanus's and the Ectoplasm's summoned entries; 5232, 6270, 6271, 8153, 3604,
+7342, 9532, 8040, 5187, 8041, 13236, 7943-7947, 7951, 8148, 7965, 3616, 8142, 7948, 7399, 6778, 8147, 6254, 7967, 8150)
+or `creature_template_spell` (3417, 744 and the same ids) has a `spelldifficulty_dbc` row, and none of the six
+double-use ids is cast as itself (read-only SELECTs 2026-12-09; C++ casts not read), so no stock cast of the map swaps
+on heroic. The reworked bosses cast copies from their own slice (219400-219949; SmartAI of the nine bosses is dropped by
+the rework's revs). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: thirteen maps, 429 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: fourteen maps, 43 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
