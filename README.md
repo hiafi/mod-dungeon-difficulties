@@ -157,12 +157,18 @@ double-use ids is cast as itself (read-only SELECTs 2026-12-09; C++ casts not re
 on heroic. The reworked bosses cast copies from their own slice (219400-219949; SmartAI of the nine bosses is dropped by
 the rework's revs). Normal is untouched.
 
+Razorfen Kraul (47, one 5-player heroic row, MapDifficulty 1015, not flex) is in the conf dist's list. None of the 57
+spells its spawned creatures (38 entries) cast through a SmartAI cast action or `creature_template_spell` has a
+`spelldifficulty_dbc` row or a stock `SpellDifficulty.dbc` row (read-only SELECTs 2026-12-10; action lists, summoned
+entries and C++ casts not read), so no stock cast of the map swaps on heroic. The reworked bosses and the Tainted Blood
+cast copies from their own slice (220400-220999). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: fourteen maps, 43 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: fifteen maps, 47 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
