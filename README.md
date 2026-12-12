@@ -163,12 +163,18 @@ spells its spawned creatures (38 entries) cast through a SmartAI cast action or 
 entries and C++ casts not read), so no stock cast of the map swaps on heroic. The reworked bosses and the Tainted Blood
 cast copies from their own slice (220400-220999). Normal is untouched.
 
+Blackfathom Deeps (48, one 5-player heroic row, MapDifficulty 1016, not flex) is in the conf dist's list. Four of
+the spells its creatures cast have a stock `SpellDifficulty.dbc` row that swaps on heroic (generate.py's heroic note,
+read from the replayed `spelldifficulty_dbc` and the stock file, 2026-12-11; SmartAI actions, summoned entries and C++
+casts not read; which creature casts each was not traced): 8374 (to 38761), 12548 (to 21401), 15039 (to 15616) and 15043
+(to 15530). The reworked bosses cast copies from their own slice (221000-221539). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: fifteen maps, 47 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: sixteen maps, 48 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
