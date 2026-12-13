@@ -169,12 +169,20 @@ read from the replayed `spelldifficulty_dbc` and the stock file, 2026-12-11; Sma
 casts not read; which creature casts each was not traced): 8374 (to 38761), 12548 (to 21401), 15039 (to 15616) and 15043
 (to 15530). The reworked bosses cast copies from their own slice (221000-221539). Normal is untouched.
 
+Razorfen Downs (129, one 5-player heroic row, MapDifficulty 1017, not flex) is in the conf dist's list. One of the
+spells its creatures cast has a stock `SpellDifficulty.dbc` row that swaps on heroic (generate.py's heroic note, read
+from the replayed `spelldifficulty_dbc` and the stock file, 2026-12-13): 12471 (to 15232). Only Ragglesnout's stock
+SmartAI casts it (read-only SELECT of the map's entries 2026-12-13; summoned entries and C++ casts not read), and the
+rework's skeleton rev drops that SmartAI (the rework casts copies from its own slice), so no stock cast of the map
+swaps on heroic once the rev is live. The reworked bosses and the Idol's wave units cast copies from their own slice
+(221600-222199). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: sixteen maps, 48 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: seventeen maps, 129 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
