@@ -177,12 +177,18 @@ rework's skeleton rev drops that SmartAI (the rework casts copies from its own s
 swaps on heroic once the rev is live. The reworked bosses and the Idol's wave units cast copies from their own slice
 (221600-222199). Normal is untouched.
 
+Maraudon (349, one 5-player heroic row, MapDifficulty 1018, not flex) is in the conf dist's list. Its three Finder
+sections share the one heroic map. The reworked bosses and the build's adds cast copies from their own slice
+(222300-223099); the stock `SpellDifficulty.dbc` swaps its creatures would take on heroic are in generate.py's heroic
+note for the map (read from the replayed `spelldifficulty_dbc` and the stock file; SmartAI actions, summoned entries
+and C++ casts not read; which creature casts each was not traced). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: seventeen maps, 129 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: eighteen maps, 349 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
