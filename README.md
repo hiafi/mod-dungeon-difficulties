@@ -183,12 +183,19 @@ sections share the one heroic map. The reworked bosses and the build's adds cast
 note for the map (read from the replayed `spelldifficulty_dbc` and the stock file; SmartAI actions, summoned entries
 and C++ casts not read; which creature casts each was not traced). Normal is untouched.
 
+Sunken Temple (109, one 5-player heroic row, MapDifficulty 1019, not flex) is in the conf dist's list. Its two Finder
+sections (the ring and the main level) share the one heroic map. The reworked bosses and the build's adds cast copies
+from their own slice (223600-224599). Two spells its creatures cast have a stock `SpellDifficulty.dbc` row that swaps
+on heroic (generate.py's heroic note, read from the replayed `spelldifficulty_dbc` and the stock file, 2026-12-19): 12471
+(to 15232) and 15654 (to 59864); which creature casts each was not traced (SmartAI actions, summoned entries and C++
+casts not read). Normal is untouched.
+
 ## Config
 
 | Key | Default | What |
 | --- | --- | --- |
 | `DungeonDifficulties.Enable` | `1` | the hook |
-| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: eighteen maps, 349 last) | maps the heroic rule acts on |
+| `DungeonDifficulties.Heroic.Maps` | `36` (conf dist: nineteen maps, 109 last) | maps the heroic rule acts on |
 | `DungeonDifficulties.ReferenceHealth` | `20:1300:1290 60:3670:3710 60h:4120:4110` | BM's `ReferenceHealth.Rows` without row 16 |
 | `DungeonDifficulties.Heroic.SpellExceptions` | empty | stock spell ids left unscaled (cast or source id) |
 | `DungeonDifficulties.Heroic.RequireHeroicTemplate` | `1` | scale only casters with a heroic template |
