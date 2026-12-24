@@ -25,6 +25,8 @@ DungeonDifficulties.Enable = 1
 #                     below scales it), Blackrock Depths, Scarlet Monastery, Ragefire Chasm, Zul'Farrak, Gnomeregan,
 #                     Uldaman and the Stormwind Stockade, Dire Maul, Wailing Caverns, Razorfen Kraul, Blackfathom
 #                     Deeps, Razorfen Downs, Maraudon and Sunken Temple (5-player heroic rows, not flex).
+#                     The raids (Zul'Gurub 309, Molten Core 409) are left out on purpose: their scripts carry their
+#                     own heroic values, so the rule is not applied to them.
 #
 
 DungeonDifficulties.Heroic.Maps = "36 33 289 329 229 230 189 389 209 90 70 34 429 43 47 48 129 349 109"
