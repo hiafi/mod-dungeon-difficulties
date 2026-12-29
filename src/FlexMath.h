@@ -291,7 +291,9 @@ namespace DungeonDifficulties::FlexMath
         std::uint32_t const oldMax = unit.MaxHealth();
         std::uint32_t const health = unit.Health();
         unit.SetBaseHealth(std::max<std::uint32_t>(createHealth, 1));
-        unit.SetHealth(KeepPercent(health, oldMax, unit.MaxHealth()));
+        // Never on a corpse: the adapter's SetHealth resets the player damage credit, and without it nobody may loot.
+        if (health)
+            unit.SetHealth(KeepPercent(health, oldMax, unit.MaxHealth()));
     }
 
     template <class U>

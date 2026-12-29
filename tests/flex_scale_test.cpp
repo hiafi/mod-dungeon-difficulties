@@ -19,6 +19,7 @@ namespace
         float pctMod = 1.f;
         std::uint32_t max = 0;
         std::uint32_t health = 0;
+        bool damagedByPlayer = false;       // Creature::_damagedByPlayer: a corpse without it cannot be looted
 
         // SelectLevel: a fresh template (create = max = health, BASE_VALUE = create).
         static FakeUnit Spawn(std::uint32_t templateHealth, float pct = 1.f)
@@ -47,6 +48,7 @@ namespace
         void SetHealth(std::uint32_t v)
         {
             health = std::min(v, max);
+            damagedByPlayer = false;        // the adapter's ResetPlayerDamageReq
         }
     };
 
@@ -262,6 +264,22 @@ namespace
         ReleaseHold(u, h);
         CHECK(Pull(u, h, Players(3), 400) == 5);
         CHECK(u.max == 10000);
+    }
+
+    // The death hook runs after the loot is filled: the release must leave the corpse's loot rights alone.
+    void TestDeathKeepsLootRights()
+    {
+        for (std::uint32_t const players : { 5u, 10u })
+        {
+            FakeUnit u = FakeUnit::Spawn(10000);
+            Hold h;
+            Pull(u, h, Players(players), 100);
+            u.damagedByPlayer = true;
+            u.health = 0;
+            ReleaseHold(u, h);
+            CHECK(!h.Held() && u.create == 10000 && u.max == 10000 && u.health == 0);
+            CHECK(u.damagedByPlayer);
+        }
     }
 
     void TestMissedEvade()
@@ -536,6 +554,7 @@ int main()
     TestResolveCount();
     TestEncounter();
     TestPullEvadePull();
+    TestDeathKeepsLootRights();
     TestMissedEvade();
     TestHookOrder();
     TestScriptSetHealth();
